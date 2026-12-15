@@ -1,0 +1,18 @@
+in: query
+
+name: include_html
+
+description: >
+  Controls how much template HTML is returned. Defaults to `all`, which
+  returns `html` on `published_version` and on every entry of `versions`.
+  Use `published` to return `html` only on `published_version`, or `none` to
+  omit `html` everywhere. Omitting `html` makes responses smaller and faster,
+  which helps when listing many templates or when you already have the HTML.
+
+schema:
+  type: string
+  enum:
+    - all
+    - published
+    - none
+  default: all

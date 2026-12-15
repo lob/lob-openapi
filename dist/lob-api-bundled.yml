@@ -12486,6 +12486,8 @@ paths:
       description: Retrieves the details of an existing template. You need only supply the unique template identifier that was returned upon template creation.
       tags:
         - Templates
+      parameters:
+        - $ref: '#/components/parameters/include_html'
       responses:
         '200':
           description: Returns a template object
@@ -12583,6 +12585,8 @@ paths:
       description: Updates the description and/or published version of the template with the given id. To update the template's html, create a new version of the template.
       tags:
         - Templates
+      parameters:
+        - $ref: '#/components/parameters/include_html'
       requestBody:
         required: true
         content:
@@ -12840,6 +12844,7 @@ paths:
         - $ref: '#/components/parameters/limit'
         - $ref: '#/components/parameters/before_after'
         - $ref: '#/components/parameters/include'
+        - $ref: '#/components/parameters/include_html'
         - $ref: '#/components/parameters/date_created'
         - $ref: '#/components/parameters/metadata'
       responses:
@@ -12960,6 +12965,8 @@ paths:
       description: Creates a new template for use with the Print & Mail API. In Live mode, you can only have as many non-deleted templates as allotted in your current <a href="https://dashboard.lob.com/#/settings/editions" target="_blank">Print & Mail Edition</a>. If you attempt to create a template past your limit, you will receive a `403` error. There is no limit in Test mode.
       tags:
         - Templates
+      parameters:
+        - $ref: '#/components/parameters/include_html'
       requestBody:
         required: true
         content:
@@ -22402,6 +22409,18 @@ components:
         type: string
         example: '2024-01-01'
         pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$
+    include_html:
+      in: query
+      name: include_html
+      description: |
+        Controls how much template HTML is returned. Defaults to `all`, which returns `html` on `published_version` and on every entry of `versions`. Use `published` to return `html` only on `published_version`, or `none` to omit `html` everywhere. Omitting `html` makes responses smaller and faster, which helps when listing many templates or when you already have the HTML.
+      schema:
+        type: string
+        enum:
+          - all
+          - published
+          - none
+        default: all
   responses:
     '404':
       description: Error

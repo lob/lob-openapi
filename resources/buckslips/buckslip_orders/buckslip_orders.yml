@@ -55,19 +55,19 @@ post:
         schema:
           $ref: "models/buckslip_order_editable.yml"
         example:
-          quantity: 10000
+          quantity_ordered: 10000
 
       application/x-www-form-urlencoded:
         schema:
           $ref: "models/buckslip_order_editable.yml"
         example:
-          quantity: 10000
+          quantity_ordered: 10000
 
       multipart/form-data:
         schema:
           $ref: "models/buckslip_order_editable.yml"
         example:
-          quantity: 10000
+          quantity_ordered: 10000
 
   responses:
     "200":
@@ -83,5 +83,5 @@ post:
       source: |
         curl https://api.lob.com/v1/buckslips/bck_6afffd19045076c/orders \
           -u <YOUR API KEY>: \
-          -d "quantity=10000"
+          -d "quantity_ordered=10000"
       label: CURL

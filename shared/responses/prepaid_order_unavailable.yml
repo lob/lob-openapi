@@ -1,6 +1,7 @@
 description: >-
-  Ordering is temporarily unavailable. Try again, with the same idempotency key
-  if you sent one.
+  Ordering is temporarily unavailable. If you sent an idempotency key, try again
+  with the same key. If you didn't, the order may have been placed: check the
+  item's orders before trying again.
 
 content:
   application/json:
@@ -10,5 +11,5 @@ content:
     example:
       error:
         code: service_unavailable
-        message: Ordering is temporarily unavailable. Please try again, with the same Idempotency-Key if you sent one.
+        message: Ordering is temporarily unavailable. Please try again with the same Idempotency-Key.
         status_code: 503

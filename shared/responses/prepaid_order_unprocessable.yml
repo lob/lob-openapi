@@ -1,0 +1,15 @@
+description: >-
+  The request is invalid. For accounts on the new prepaid pricing, the code is
+  `prepaid_quantity_below_min` when the quantity is below the minimum for the
+  item, and `prepaid_price_not_found` when no price is available for it.
+
+content:
+  application/json:
+    schema:
+      $ref: "../models/error.yml"
+
+    example:
+      error:
+        code: prepaid_quantity_below_min
+        message: The quantity is below the minimum for this item.
+        status_code: 422

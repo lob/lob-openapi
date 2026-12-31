@@ -1,0 +1,14 @@
+description: >-
+  Ordering is temporarily unavailable. Try again, with the same idempotency key
+  if you sent one.
+
+content:
+  application/json:
+    schema:
+      $ref: "../models/error.yml"
+
+    example:
+      error:
+        code: service_unavailable
+        message: Ordering is temporarily unavailable. Please try again, with the same Idempotency-Key if you sent one.
+        status_code: 503

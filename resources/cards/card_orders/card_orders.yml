@@ -103,10 +103,20 @@ post:
   summary: Create
 
   description: >-
-    Creates a new card order given information
+    Creates a new card order given information.
+
+
+    For accounts on the new prepaid pricing, live orders accept an idempotency
+    key: repeating a request with the same key returns the first order instead
+    of placing another one. Use a new key for each order. If you receive a 503,
+    retry with the same key.
 
   tags:
     - Card Orders
+
+  parameters:
+    - $ref: "../../../shared/parameters/idempotency.yml#/idem-header"
+    - $ref: "../../../shared/parameters/idempotency.yml#/idem-query"
 
   requestBody:
     required: true
@@ -134,6 +144,12 @@ post:
       description: Card order created successfully
       content:
         $ref: "responses/card_order.yml"
+
+    "422":
+      $ref: "../../../shared/responses/prepaid_order_unprocessable.yml"
+
+    "503":
+      $ref: "../../../shared/responses/prepaid_order_unavailable.yml"
 
     default:
       $ref: "../../../shared/responses/mailpiece_error.yml"
